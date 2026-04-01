@@ -1,27 +1,35 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(() => {
+    return Number(localStorage.getItem("count")) || 0;
+  });
 
-  const increment = () => {
-    setCount(count + 1);
-  };
-
-  const decrement = () => {
-    if (count > 0) {
-      setCount(count - 1);
-    }
-  };
+  useEffect(() => {
+    localStorage.setItem("count", count);
+  }, [count]);
 
   return (
     <div className="container">
-      <h1>Counter</h1>
-      <h2>{count}</h2>
+      <div className="box">
+        <h1>Counter</h1>
+        <h2>{count}</h2>
 
-      <button onClick={increment}>Increment</button>
-      <br /><br />
-      <button onClick={decrement}>Decrement</button>
+        <button onClick={() => setCount(count + 1)}>
+          Increment
+        </button>
+
+        <br /><br />
+
+        <button
+          onClick={() =>
+            setCount(count > 0 ? count - 1 : 0)
+          }
+        >
+          Decrement
+        </button>
+      </div>
     </div>
   );
 }
